@@ -1,0 +1,21 @@
+const express = require("express");
+
+const app = express();
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("NEXUS AI работает!");
+});
+
+app.get("/api/status", (req, res) => {
+  res.json({
+    app: "NEXUS AI",
+    status: "online"
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("NEXUS AI запущен!");
+});
